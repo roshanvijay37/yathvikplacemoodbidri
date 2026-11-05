@@ -22,10 +22,21 @@ photos per type): **Suite Room, Executive Room, Deluxe King Bed, Deluxe Three
 Bed**. Picked photos are on the site since 27 Oct 2026; the originals are in
 that folder.
 
+**Provided 5 Nov 2026, and the only source for these facts:** the owner's rate
+card image and four Word documents (Privacy Policy, Terms & Conditions,
+Cancellation & Refund Policy, Child Policy with washroom and room amenities).
+They are in `policies.js`, built to `/rate-card/`, `/privacy-policy/`,
+`/terms-and-conditions/`, `/cancellation-refund-policy/` and `/child-policy/`,
+and linked from the last row of the footer. The rate card's six room names
+(Executive, Deluxe, Suite, Executive Premium, Super Deluxe, Deluxe Triple) do
+not match the four photo folders above one to one, so the room photo cards show
+no prices. The Privacy Policy document left its Effective Date blank, so the
+page shows none.
+
 Not yet provided, and so must not be invented on any page: menu or dishes,
-prices, opening hours, number of rooms, room sizes or amenities, hall capacity,
-parking, photos of the restaurant, bar or hall, GST or licence details, and
-whether either phone number is on WhatsApp.
+opening hours, number of rooms, room sizes, hall capacity, parking, photos of
+the restaurant, bar or hall, GST or licence details, and whether either phone
+number is on WhatsApp.
 
 ## Contact
 

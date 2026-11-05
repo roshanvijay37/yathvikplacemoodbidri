@@ -116,7 +116,8 @@ export function footerHTML(c) {
     + `<p>${c.phones.map((p) => `<a href="tel:${esc(p.tel)}" data-track="call" data-where="footer">${esc(p.display)}</a>`).join(' · ')}</p>`
     + `<p><a href="mailto:${esc(c.email)}" data-track="email" data-where="footer">${esc(c.email)}</a></p>`
     + `<p>${c.social.map((s) => `<a href="${esc(s.href)}" target="_blank" rel="noopener" data-track="social" data-where="footer">${esc(s.label)}</a>`).join(' · ')}</p>`
-    + `<p>© ${esc(c.footer.year)} <span translate="no">${esc(c.name)}</span> · <a class="foot-small" href="sounds/credits.html">Sound credits</a></p>`;
+    + `<p>© ${esc(c.footer.year)} <span translate="no">${esc(c.name)}</span> · <a class="foot-small" href="sounds/credits.html">Sound credits</a></p>`
+    + `<p class="foot-legal">${c.legal.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
 }
 
 // ---- Browser: fill anything the build did not, then wire up behaviour.

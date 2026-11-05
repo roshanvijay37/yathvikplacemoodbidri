@@ -3,11 +3,14 @@
 // on a computer, and its output is committed like any other file.
 //
 //   node tools/build.mjs          regenerate index.html, 404.html, sitemap.xml, robots.txt
+//                                 and the rate card and policy pages (policies.js)
 //   node tools/build.mjs --check  exit 1 if any of them is out of date (used by CI)
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { content as c } from '../content.js';
+import { policies } from '../policies.js';
 import { storyHTML, navHTML, headerActionsHTML, callbarHTML, footerHTML } from '../js/ui.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -110,6 +113,7 @@ function sitemap() {
     <loc>${esc(c.site.url)}</loc>
 ${images.map((src) => `    <image:image><image:loc>${esc(abs(src))}</image:loc></image:image>`).join('\n')}
   </url>
+${policies.map((p) => `  <url><loc>${esc(abs(`${p.slug}/`))}</loc></url>`).join('\n')}
 </urlset>
 `;
 }
@@ -145,6 +149,38 @@ const notFound = () => `<!doctype html>
 </html>
 `;
 
+// One plain page per entry in policies.js. `title` and `body` are already HTML.
+const policyPage = (p) => `<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${p.title} | ${esc(c.name)}</title>
+<meta name="description" content="${esc(p.description)}">
+<link rel="canonical" href="${esc(abs(`${p.slug}/`))}">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="legal">
+<header class="legal-top">
+  <a href="/"><img src="/brand/logo.svg" alt="${esc(c.name)}" width="120" height="104"></a>
+</header>
+<main class="legal-in">
+  <h1>${p.title}</h1>
+${p.updated ? `  <p class="legal-updated">${esc(p.updated)}</p>\n` : ''}${p.body}
+  <p class="legal-back"><a href="/">← Back to ${esc(c.name)}</a></p>
+</main>
+<footer class="legal-foot">
+  <p>${c.legal.map((l) => `<a href="/${esc(l.href)}"${l.href === `${p.slug}/` ? ' aria-current="page"' : ''}>${esc(l.label)}</a>`).join(' · ')}</p>
+</footer>
+</body>
+</html>
+`;
+
+for (const p of policies) {
+  if (!c.legal.some((l) => l.href === `${p.slug}/`)) throw new Error(`content.js legal has no link to ${p.slug}/`);
+}
+
 const outputs = {
   'index.html': fillRegions(await readFile(`${root}index.html`, 'utf8'), {
     head: headHTML(),
@@ -157,6 +193,7 @@ const outputs = {
   '404.html': notFound(),
   'sitemap.xml': sitemap(),
   'robots.txt': robots(),
+  ...Object.fromEntries(policies.map((p) => [`${p.slug}/index.html`, policyPage(p)])),
 };
 
 let stale = [];
@@ -165,7 +202,7 @@ for (const [file, text] of Object.entries(outputs)) {
   try { current = (await readFile(`${root}${file}`, 'utf8')).replace(/\r\n/g, '\n'); } catch {}
   if (current === text) continue;
   if (check) stale.push(file);
-  else { await writeFile(`${root}${file}`, text); console.log(`wrote ${file}`); }
+  else { await mkdir(dirname(`${root}${file}`), { recursive: true }); await writeFile(`${root}${file}`, text); console.log(`wrote ${file}`); }
 }
 if (check && stale.length) {
   console.error(`Out of date: ${stale.join(', ')}. Run: node tools/build.mjs`);

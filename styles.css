@@ -409,6 +409,9 @@ body[data-mood="night"] .sound-toggle.is-on { color: var(--bronze-light); border
   .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 .foot .foot-small { color: var(--muted-night); text-decoration: underline; text-underline-offset: 3px; }
+.foot .foot-legal { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(201, 154, 102, .2); line-height: 2; }
+.foot .foot-legal a { color: var(--muted-night); text-decoration: underline; text-underline-offset: 3px; }
+.foot .foot-legal a:hover { color: var(--bronze-light); }
 
 /* ---------- tap points in the 3D scene ---------- */
 
@@ -489,6 +492,32 @@ body[data-mood="night"] .sound-toggle.is-on { color: var(--bronze-light); border
 }
 
 /* ---------- 404 ---------- */
+
+/* rate card and policy pages */
+.legal { background: var(--cream); color: var(--ink); overflow-x: visible; }
+.legal a { color: var(--bronze-deep); }
+.legal-top { padding: 28px var(--gutter) 0; text-align: center; }
+.legal-top img { width: 120px; height: auto; margin: 0 auto; }
+.legal-in { max-width: 720px; margin: 0 auto; padding: 24px var(--gutter) 40px; }
+.legal-in h1 { font: 600 clamp(32px, 8vw, 46px)/1.1 var(--serif); margin-bottom: 18px; }
+.legal-in h2 { font: 600 clamp(23px, 5.5vw, 27px)/1.2 var(--serif); margin: 32px 0 8px; text-wrap: pretty; }
+.legal-in p { margin-top: 12px; }
+.legal-in .lead { font-size: 17px; margin-top: 0; }
+.legal-updated { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.legal-in ul { margin: 10px 0 0; padding-left: 20px; }
+.legal-in li { margin-top: 8px; }
+.legal-in li::marker { color: var(--bronze); }
+.legal-in address { font-style: normal; margin-top: 10px; }
+.legal-in table { width: 100%; border-collapse: collapse; margin-top: 28px; background: #fff; font-variant-numeric: lining-nums tabular-nums; }
+.legal-in caption { font: 600 clamp(23px, 5.5vw, 27px)/1.2 var(--serif); text-align: left; padding-bottom: 10px; }
+.legal-in th, .legal-in td { padding: 11px 12px; border: 1px solid var(--sand); text-align: left; vertical-align: middle; }
+.legal-in thead th { background: var(--sand); font-size: 14px; font-weight: 600; }
+.legal-in tbody th { font-weight: 500; }
+.legal-in .num { text-align: right; white-space: nowrap; }
+.legal-back { margin-top: 36px; }
+.legal-foot { padding: 20px var(--gutter) 32px; border-top: 1px solid var(--sand); text-align: center; font-size: 14px; line-height: 2; color: var(--muted); }
+.legal-foot a { color: var(--muted); text-underline-offset: 3px; }
+.legal-foot a[aria-current] { color: var(--ink); text-decoration: none; }
 
 .notfound { background: var(--cream); color: var(--ink); min-height: 100vh; display: grid; place-items: center; padding: 32px var(--gutter); text-align: center; }
 .notfound-in img { width: 200px; height: auto; margin: 0 auto 28px; }

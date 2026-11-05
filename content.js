@@ -98,13 +98,15 @@ export const content = {
       kicker: 'Into the evening',
       title: 'Modern stay rooms',
       body: 'Modern rooms to stay the night, whether you are travelling through Moodbidri, visiting family, or in town for a function.',
-      note: 'Tap a room to see it. Call us for rates and availability.',
+      note: 'Tap a room to see it. Call us for availability.',
       action: 'Call to check availability',
+      links: [{ label: 'See room rates', href: 'rate-card/' }],
       mood: 'day',
       images: [],
       // Room types, named as in the owner's photo folders (Drive "YATHVIK
       // PHOTOS", 24 Oct 2026). The first photo is the card; `card` is its
-      // small copy. No prices, sizes or amenities until they are provided.
+      // small copy. Prices live on the rate card (policies.js), whose room names
+      // are not the same as these, so none are shown on the cards.
       rooms: [
         {
           name: 'Suite Room',
@@ -185,6 +187,15 @@ export const content = {
     directions: 'Get directions',
     callLabel: 'Call',
   },
+
+  // The very last row of the footer. Each opens its own page, built from policies.js.
+  legal: [
+    { label: 'Rate Card', href: 'rate-card/' },
+    { label: 'Privacy Policy', href: 'privacy-policy/' },
+    { label: 'Terms & Conditions', href: 'terms-and-conditions/' },
+    { label: 'Cancellation & Refund Policy', href: 'cancellation-refund-policy/' },
+    { label: 'Child Policy & Amenities', href: 'child-policy/' },
+  ],
 
   footer: {
     note: 'Pure veg restaurant · Stay rooms · Bar · Function & banquet hall',
