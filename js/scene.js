@@ -1250,7 +1250,9 @@ export async function createScene({ host, quality, reducedMotion, getProgress, h
     const strips = [];
     for (const sy of [1.35, 2.05, 2.75]) strips.push(box(0.02, 0.025, len - 0.8, bx + 0.3, sy - 0.045, zc)); // under each shelf, clear of it
     scene.add(new THREE.Mesh(mergeGeometries(strips), stripMat));
-    const nb = low ? 42 : 96;
+    // No bottles on the shelves: the section is AURAM Fine Dine, not a bar
+    // (owner, 21 Nov 2026). The lit shelves stay as a display wall.
+    const nb = 0;
     const bottleGeo = lathe([[0, 0], [0.045, 0], [0.047, 0.01], [0.047, 0.2], [0.03, 0.25], [0.015, 0.28], [0.015, 0.34], [0, 0.34]], low ? 8 : 14);
     const bottle = new THREE.InstancedMesh(bottleGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.08, metalness: 0.1, emissive: '#3a1c08', emissiveIntensity: 0.4 }), nb);
     const tones = ['#5a3312', '#2f4a2c', '#7a4a1c', '#c9b99a', '#3b1d10', '#6b2a1e'];
@@ -1260,9 +1262,9 @@ export async function createScene({ host, quality, reducedMotion, getProgress, h
       bottle.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(bx + 0.28, sy, zFrom - 0.5 - rand() * (len - 1)), new THREE.Quaternion(), new THREE.Vector3(1, s, 1)));
       bottle.setColorAt(i, C(tones[i % tones.length]));
     }
-    scene.add(bottle);
+    if (nb) scene.add(bottle);
     placements.replaced.bottles.push(bottle);
-    for (const sy of [1.375, 2.075, 2.775]) for (let z = zFrom - 0.9; z > zTo + 0.6; z -= 1.7) {
+    if (nb) for (const sy of [1.375, 2.075, 2.775]) for (let z = zFrom - 0.9; z > zTo + 0.6; z -= 1.7) {
       placements.shelves.push(new THREE.Matrix4().compose(new THREE.Vector3(bx + 0.27, sy, z + (rand() - 0.5) * 0.3), new THREE.Quaternion().setFromAxisAngle(Y, rand() * Math.PI * 2), new THREE.Vector3(1, 1, 1)));
     }
     scene.add(cast(new THREE.Mesh(box(6, 0.18, len + 2, x - 0.4, 4.3, zc, 1), woodDark)));
@@ -1940,8 +1942,8 @@ export async function createScene({ host, quality, reducedMotion, getProgress, h
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     const get = (name) => loader.loadAsync(new URL(`${name}.glb`, MODEL_URL).href).then((g) => g.scene).catch(() => null);
-    const [chair, table, lantern, stoolM, plantL, plantS, bottles] = await Promise.all(
-      ['dining_chair_02', 'round_wooden_table_01', 'brass_diya_lantern', 'bar_chair_round_01', 'potted_plant_02', 'potted_plant_04', 'wine_bottles_01'].map(get));
+    const [chair, table, lantern, stoolM, plantL, plantS] = await Promise.all(
+      ['dining_chair_02', 'round_wooden_table_01', 'brass_diya_lantern', 'bar_chair_round_01', 'potted_plant_02', 'potted_plant_04'].map(get));
     const swap = (model, matrices, opts, replaced) => {
       if (!model || !matrices.length) return;
       for (const im of instancesOf(model, matrices, opts)) scene.add(im);
@@ -1962,7 +1964,6 @@ export async function createScene({ host, quality, reducedMotion, getProgress, h
     const hang = placements.lanterns.map((m) => m.clone().setPosition(new THREE.Vector3().setFromMatrixPosition(m).setY(LAYOUT.restaurant.lampY - 0.25)));
     swap(lantern, hang, { height: 0.95, cast: false }, placements.replaced.lanterns);
     swap(stoolM, placements.stools, { height: 0.8 }, placements.replaced.stools);
-    swap(bottles, placements.shelves, { height: 0.3, cast: false }, placements.replaced.bottles);
 
     // plants: gateway, pergola corners, building entrance, bar ends, hall entrance
     const { x: sx, zFrom: sz0, zTo: sz1, cols } = LAYOUT.stay;

@@ -5,6 +5,8 @@
 //
 // Wording comes from the owner's Word documents and rate card image (5 Nov 2026).
 // Do not reword a policy: only the owner can change what it says.
+// 21 Nov 2026: the owner asked for Child Policy and Amenities as separate
+// pages, and for the amenities on the rate card too.
 
 const EMAIL = '<a href="mailto:info@yathvikplacemoodbidri.com">info@yathvikplacemoodbidri.com</a>';
 const PHONE_A = '<a href="tel:+919008626663">9008626663</a>';
@@ -18,25 +20,73 @@ ${rows.map(([first, ...rest]) => `    <tr><th scope="row">${first}</th>${rest.ma
   </tbody>
 </table>`;
 
+// From the owner's Child Policy document (5 Nov 2026), unchanged.
+const WASHROOM = [
+  ['Dental Kit', '1'],
+  ['Shaving Kit', '1'],
+  ['Shower Cap', '1'],
+  ['Sanitary Bag', '1'],
+  ['Comb', '1'],
+  ['Shower Gel', '1'],
+  ['Shampoo', '1'],
+  ['Bath Soap', '1'],
+  ['Bath Towel', '2'],
+  ['Hand Towel', '2'],
+  ['Bath Mat', '1'],
+  ['Hair Dryer', '1'],
+];
+const ROOM = [
+  ['Tea/Coffee Kettle', '1'],
+  ['Coffee Mug', '2'],
+  ['Tea Sachets – Green Tea, Black Tea &amp; Coffee', '1 Set'],
+  ['Water Bottle – 500 ml', '2'],
+  ['Hangers', '2'],
+  ['Bathrobe', '1'],
+  ['Room Slippers', '1 Pair'],
+  ['Laundry Bag', '1'],
+  ['Mini Refrigerator', '1'],
+  ['Wardrobe', '1'],
+];
+
+// The highlight grid: every item from both lists, as short tiles.
+const grid = (title, rows) => `<section class="amenity-block">
+  <h2>${title}</h2>
+  <ul class="amenity-grid">
+${rows.map(([name, qty]) => `    <li><span class="amenity-name">${name}</span><span class="amenity-qty">${qty}</span></li>`).join('\n')}
+  </ul>
+</section>`;
+
+const BOOK = '<p class="page-cta"><a class="btn" href="/book/">Book Now</a> <a class="btn btn-outline" href="tel:+919008626663">Call +91 90086 26663</a></p>';
+
+// The owner's rate card (5 Nov 2026). Rates include GST & breakfast. Also
+// used by the booking form (/book/).
+export const RATES = [
+  { room: 'Executive Room', rate: '₹4,200/-', guests: '2' },
+  { room: 'Deluxe Room', rate: '₹5,775/-', guests: '2' },
+  { room: 'Suite Room', rate: '₹7,770/-', guests: '2' },
+  { room: 'Executive Premium', rate: '₹4,935/-', guests: '2' },
+  { room: 'Super Deluxe', rate: '₹6,300/-', guests: '2' },
+  { room: 'Deluxe Triple', rate: '₹6,825/-', guests: '3' },
+];
+export const EXTRA = { child: '₹1,000/-', adult: '₹1,500/-' };
+
 export const policies = [
   {
     slug: 'rate-card',
     title: 'Rate Card',
     description: 'Room rates at Yathvik Place, Moodbidri: Executive, Deluxe, Suite, Executive Premium, Super Deluxe and Deluxe Triple rooms.',
     body: `<p class="lead">All room rates below include GST &amp; breakfast.</p>
-${table('Room rates', ['Room category', 'Discounted rate', 'Guests'], [
-  ['Executive Room', '₹4,200/-', '2'],
-  ['Deluxe Room', '₹5,775/-', '2'],
-  ['Suite Room', '₹7,770/-', '2'],
-  ['Executive Premium', '₹4,935/-', '2'],
-  ['Super Deluxe', '₹6,300/-', '2'],
-  ['Deluxe Triple', '₹6,825/-', '3'],
-])}
+${table('Room rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, r.rate, r.guests]))}
 ${table('Child and adult charges', ['Guest', 'Charge'], [
   ['Child (5–11 years)', '₹1,000/-'],
   ['Adult (12 years and above)', '₹1,500/-'],
 ])}
-<p>Call <a href="tel:+916364626664">+91 63646 26664</a> or <a href="tel:+919008626663">+91 90086 26663</a> to check availability.</p>`,
+<p>Call <a href="tel:+919008626663">+91 90086 26663</a> to check availability, or book online.</p>
+${BOOK}
+<h2>Included in every room</h2>
+<p>Every stay comes with these amenities. <a href="/amenities/">See the full list</a>.</p>
+${grid('Room amenities', ROOM)}
+${grid('Washroom amenities', WASHROOM)}`,
   },
   {
     slug: 'privacy-policy',
@@ -147,42 +197,23 @@ ${table('Child and adult charges', ['Guest', 'Charge'], [
   },
   {
     slug: 'child-policy',
-    title: 'Child Policy &amp; Amenities',
-    description: 'The child policy at Yathvik Place, Moodbidri, with the washroom and room amenities provided.',
-    body: `<h2>Child Policy</h2>
-<ul>
+    title: 'Child Policy',
+    description: 'The child policy at Yathvik Place, Moodbidri: complimentary stay for young children, child and adult charges.',
+    body: `<ul>
   <li>Children aged 0–4 years: Complimentary stay, subject to the hotel’s applicable terms and conditions.</li>
   <li>Children aged 5 years and above: Child charges will be applicable.</li>
   <li>Guests aged 12 years and above: Will be considered Adults and charged at the applicable adult rate.</li>
   <li>Child charges and extra-bed/meal charges, if applicable, will be communicated at the time of booking.</li>
 </ul>
-
-${table('Washroom Amenities', ['Amenity', 'Quantity'], [
-  ['Dental Kit', '1'],
-  ['Shaving Kit', '1'],
-  ['Shower Cap', '1'],
-  ['Sanitary Bag', '1'],
-  ['Comb', '1'],
-  ['Shower Gel', '1'],
-  ['Shampoo', '1'],
-  ['Bath Soap', '1'],
-  ['Bath Towel', '2'],
-  ['Hand Towel', '2'],
-  ['Bath Mat', '1'],
-  ['Hair Dryer', '1'],
-])}
-
-${table('Room Amenities', ['Amenity', 'Quantity'], [
-  ['Tea/Coffee Kettle', '1'],
-  ['Coffee Mug', '2'],
-  ['Tea Sachets – Green Tea, Black Tea &amp; Coffee', '1 Set'],
-  ['Water Bottle – 500 ml', '2'],
-  ['Hangers', '2'],
-  ['Bathrobe', '1'],
-  ['Room Slippers', '1 Pair'],
-  ['Laundry Bag', '1'],
-  ['Mini Refrigerator', '1'],
-  ['Wardrobe', '1'],
-])}`,
+<p>Child and adult charges are on the <a href="/rate-card/">rate card</a>. The amenities in every room are on their <a href="/amenities/">own page</a>.</p>`,
+  },
+  {
+    slug: 'amenities',
+    title: 'Amenities',
+    description: 'Room and washroom amenities in every room at Yathvik Place, Moodbidri: hair dryer, tea and coffee kettle, mini refrigerator, bathrobe, slippers, toiletries and more.',
+    body: `<p class="lead">Every room at Yathvik Place comes with these, for every stay.</p>
+${grid('Room amenities', ROOM)}
+${grid('Washroom amenities', WASHROOM)}
+${BOOK}`,
   },
 ];

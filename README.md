@@ -32,7 +32,7 @@ and hosting. Read it before changing anything on the site.
 | `textures/` | CC0 PBR textures for the 3D scene, desktop (`1k`) and phone (`512`) sizes |
 | `models/` | CC0 scanned furniture, lamps, plants and bottles (desktop only), credits in `models/README.md` |
 | `brand/` | Logo files — `mark.svg` is also the source of the 3D gateway and the favicon |
-| `images/<slot>/` | Photos for each section: `restaurant`, `rooms`, `bar`, `hall` |
+| `images/<slot>/` | Photos for each section: `restaurant`, `rooms`, `fine-dine`, `hall` |
 | `images/og/` | Social-sharing preview (`og.jpg`) and icons |
 | `.github/workflows/check.yml` | Fails the commit's check if `content.js` was changed without rebuilding |
 | `CNAME`, `.nojekyll` | Needed by GitHub Pages — do not delete |
@@ -94,9 +94,19 @@ full screen (`setupGallery` in `js/ui.js`). Photos are WebP, quality ~78.
 - **A new chapter** (e.g. a gallery): add an entry to `chapters` in
   `content.js`, then add a matching camera stop and mood in `js/chapters.js`
   (keep the order the same — stop *n* belongs to section *n*).
-- **A separate page** (e.g. `/menu/`): create `menu/index.html` that links
-  `../styles.css`; it can reuse `content.js` and `js/ui.js` helpers or be plain
-  HTML. Add it to the header navigation in `js/ui.js`.
+- **A separate page**: add an entry to `pages.js` (or `policies.js` for a
+  policy) and run the build; it writes `<slug>/index.html` in the same frame
+  as the rate card. Link it from `pages` in `content.js` (phone menu and
+  footer) or `legal` (footer's last row).
+- **Menus**: fill `menus.yashodhe` / `menus.auram` in `content.js` and
+  rebuild. `/menu/` and the "See the menu" buttons appear by themselves.
+- **360° tour**: put equirectangular panoramas (2:1) in `images/360/`, list
+  them in `tour` in `content.js` and rebuild. The viewer (Pannellum 2.5.6
+  from cdnjs) loads only then.
+- **Booking**: `/book/` (`pages.js` + `js/book.js`) turns the form into a
+  WhatsApp message to `booking.whatsapp`, or an email. Room names and rates
+  come from `RATES` in `policies.js`; a room card whose `rate` matches a rate
+  card name gets "Book this room" in its gallery.
 
 ## The 3D scene
 
@@ -145,7 +155,7 @@ full screen (`setupGallery` in `js/ui.js`). Photos are WebP, quality ~78.
   upholstery sheen.
 - Sound, off until the speaker button in the header is tapped (nothing
   downloads before that): birds at dawn, a dining room, rain and crickets in the
-  evening, rain at the bar, nadaswaram and thavil in the hall. The mix follows
+  evening, rain at AURAM Fine Dine, veena in the hall. The mix follows
   the scroll; see `js/sound.js`.
 - Each chapter has a tap point (a pulsing dot) that opens a card with its call
   button. On phones, tilting the phone looks around (iOS asks permission on

@@ -2,7 +2,7 @@
 // downloaded before that tap (browsers would not play it anyway). Five looping
 // recordings are mixed by scroll position, the same way the lighting is:
 // birds at dawn, a dining room by day, rain and crickets in the evening, rain
-// at the bar, nadaswaram and thavil in the hall. Credits: sounds/credits.html.
+// at AURAM Fine Dine, veena in the hall. Credits: sounds/credits.html.
 
 const TRACKS = ['dawn', 'restaurant', 'rain', 'night', 'hall'];
 
@@ -11,8 +11,8 @@ const MIX = [
   [1.0, 0.0, 0.0, 0.0, 0.0],   // arrival, dawn: birds
   [0.35, 0.8, 0.0, 0.0, 0.0],  // restaurant: a dining room, birds outside
   [0.0, 0.0, 0.45, 0.35, 0.0], // stay, dusk: light rain, first crickets
-  [0.0, 0.3, 0.9, 0.12, 0.0],  // bar: rain on the canopy, murmur inside
-  [0.0, 0.0, 0.0, 0.12, 0.85], // hall: nadaswaram and thavil
+  [0.0, 0.3, 0.9, 0.12, 0.0],  // AURAM Fine Dine: rain on the canopy, murmur inside
+  [0.0, 0.0, 0.0, 0.12, 0.85], // hall: veena (Kiravani, L. Ramakrishnan)
   [0.0, 0.0, 0.0, 0.7, 0.12],  // visit, night: crickets, the hall far off
 ];
 const MASTER = 0.55;

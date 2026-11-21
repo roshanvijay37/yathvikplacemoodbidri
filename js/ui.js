@@ -4,6 +4,7 @@
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const ICON_BED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1 1v6h7V9a1 1 0 0 1 1-1h6a3 3 0 0 1 3 3v8a1 1 0 0 1-2 0v-2H4v2a1 1 0 0 1-2 0V7a1 1 0 0 1 1-1zm4.5 2a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5z"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 
 function photos(images) {
@@ -23,6 +24,16 @@ function rooms(list) {
   ).join('')}</div>`;
 }
 
+// A chapter's own number (content.js `phone`), else the main one.
+export const phoneOf = (ch, c) => c.phones[ch.phone || 0] || c.phones[0];
+// Links to other pages of this site open in the same tab; other sites in a new one.
+const external = (href) => /^https?:/.test(href);
+const linkAttrs = (href) => (external(href) ? ' target="_blank" rel="noopener"' : '');
+
+function amenityList(c) {
+  return `<ul class="amenity-chips" aria-label="In every room">${c.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`;
+}
+
 function heroSection(c) {
   return `
   <section class="chapter chapter--hero" id="arrival" data-stop="0" data-mood="day">
@@ -38,7 +49,7 @@ function heroSection(c) {
 }
 
 function chapterSection(ch, i, c) {
-  const phone = c.phones[0];
+  const phone = phoneOf(ch, c);
   return `
   <section class="chapter" id="${esc(ch.id)}" data-stop="${i + 1}" data-mood="${esc(ch.mood)}" aria-labelledby="${esc(ch.id)}-title">
     <div class="sticky">
@@ -48,10 +59,13 @@ function chapterSection(ch, i, c) {
         <p class="body">${esc(ch.body)}</p>
         ${photos(ch.images)}
         ${rooms(ch.rooms)}
+        ${ch.amenities ? `<p class="amenity-head">In every room <a href="amenities/">See all amenities</a></p>${amenityList(c)}` : ''}
         <p class="note">${esc(ch.note)}</p>
         <div class="actions">
-          <a class="btn" href="tel:${esc(phone.tel)}" data-track="call" data-where="${esc(ch.id)}">${ICON_PHONE}${esc(ch.action)}</a>
-          ${(ch.links || []).map((l) => `<a class="btn btn-outline" href="${esc(l.href)}" target="_blank" rel="noopener" data-track="social" data-where="${esc(ch.id)}">${esc(l.label)}</a>`).join('')}
+          ${ch.book ? `<a class="btn btn-book" href="${esc(c.booking.href)}" data-track="book" data-where="${esc(ch.id)}">${ICON_BED}${esc(c.booking.label)}</a>` : ''}
+          <a class="btn${ch.book ? ' btn-outline' : ''}" href="tel:${esc(phone.tel)}" data-track="call" data-where="${esc(ch.id)}">${ICON_PHONE}${esc(ch.action)}</a>
+          ${ch.menu && (c.menus[ch.menu] || []).some((sec) => sec.items && sec.items.length) ? `<a class="btn btn-outline" href="menu/#${esc(ch.menu)}" data-track="page" data-where="${esc(ch.id)}">See the menu</a>` : ''}
+          ${(ch.links || []).map((l) => `<a class="btn btn-outline" href="${esc(l.href)}"${linkAttrs(l.href)} data-track="${external(l.href) ? 'social' : 'page'}" data-where="${esc(ch.id)}">${esc(l.label)}</a>`).join('')}
         </div>
       </article>
     </div>
@@ -68,14 +82,15 @@ function visitSection(c, stop) {
         <h2 id="visit-title">${esc(v.title)}</h2>
         <address><span translate="no">${esc(c.name)}</span><br>${c.address.lines.map(esc).join('<br>')}</address>
         <ul class="phones">
-          ${c.phones.map((p) => `<li><a href="tel:${esc(p.tel)}" aria-label="${esc(v.callLabel)} ${esc(p.display)}" data-track="call" data-where="visit">${esc(p.display)}</a></li>`).join('')}
+          ${c.phones.map((p) => `<li><span class="phone-label">${esc(p.label)}</span><a href="tel:${esc(p.tel)}" aria-label="${esc(v.callLabel)} ${esc(p.label)}, ${esc(p.display)}" data-track="call" data-where="visit">${esc(p.display)}</a></li>`).join('')}
         </ul>
         <p class="email"><a href="mailto:${esc(c.email)}" data-track="email" data-where="visit">${esc(c.email)}</a></p>
         <ul class="social">
           ${c.social.map((s) => `<li><a href="${esc(s.href)}" target="_blank" rel="noopener" data-track="social" data-where="visit">${esc(s.label)} <span>${esc(s.handle)}</span></a></li>`).join('')}
         </ul>
         <div class="actions">
-          <a class="btn" href="${esc(c.maps.link)}" target="_blank" rel="noopener" data-track="directions" data-where="visit">${ICON_PIN}${esc(v.directions)}</a>
+          <a class="btn" href="${esc(c.booking.href)}" data-track="book" data-where="visit">${ICON_BED}${esc(c.booking.label)}</a>
+          <a class="btn btn-outline" href="${esc(c.maps.link)}" target="_blank" rel="noopener" data-track="directions" data-where="visit">${ICON_PIN}${esc(v.directions)}</a>
           <a class="btn btn-outline" href="tel:${esc(c.phones[0].tel)}" data-track="call" data-where="visit">${ICON_PHONE}${esc(v.callLabel)}</a>
         </div>
         <div class="map" data-src="${esc(c.maps.embed)}" data-title="Map showing ${esc(c.name)}, ${esc(c.address.oneLine)}">
@@ -94,18 +109,22 @@ export function storyHTML(c) {
   return heroSection(c) + c.chapters.map((ch, i) => chapterSection(ch, i, c)).join('') + visitSection(c, c.chapters.length + 1);
 }
 
+// The chapters, then (phone menu only, see styles.css) the pages of their own.
 export function navHTML(c) {
   return [...c.chapters.map((ch) => ({ id: ch.id, label: ch.nav })), { id: 'visit', label: c.visit.nav }]
-    .map((l) => `<a href="#${esc(l.id)}" data-target="${esc(l.id)}">${esc(l.label)}</a>`).join('');
+    .map((l) => `<a href="#${esc(l.id)}" data-target="${esc(l.id)}">${esc(l.label)}</a>`).join('')
+    + c.pages.map((pg) => `<a class="nav-page" href="${esc(pg.href)}">${esc(pg.label)}</a>`).join('');
 }
 
 export function headerActionsHTML(c) {
   return `<a class="btn top-directions" href="${esc(c.maps.link)}" target="_blank" rel="noopener" data-track="directions" data-where="header">Directions</a>`
-    + `<a class="btn top-call" href="tel:${esc(c.phones[0].tel)}" data-track="call" data-where="header">${esc(c.visit.callLabel)}</a>`;
+    + `<a class="btn top-call" href="tel:${esc(c.phones[0].tel)}" data-track="call" data-where="header">${esc(c.visit.callLabel)}</a>`
+    + `<a class="btn top-book" href="${esc(c.booking.href)}" data-track="book" data-where="header">${esc(c.booking.label)}</a>`;
 }
 
 export function callbarHTML(c) {
-  return `<a class="btn" href="tel:${esc(c.phones[0].tel)}" data-track="call" data-where="callbar">${ICON_PHONE}${esc(c.visit.callLabel)}</a>`
+  return `<a class="btn" href="${esc(c.booking.href)}" data-track="book" data-where="callbar">${ICON_BED}${esc(c.booking.label)}</a>`
+    + `<a class="btn btn-outline" href="tel:${esc(c.phones[0].tel)}" data-track="call" data-where="callbar">${ICON_PHONE}${esc(c.visit.callLabel)}</a>`
     + `<a class="btn btn-outline" href="${esc(c.maps.link)}" target="_blank" rel="noopener" data-track="directions" data-where="callbar">${ICON_PIN}Directions</a>`;
 }
 
@@ -113,9 +132,10 @@ export function footerHTML(c) {
   return `<img src="brand/logo-white.svg" alt="${esc(c.name)}" width="150" height="130">`
     + `<p>${esc(c.footer.note)}</p>`
     + `<p>${esc(c.address.oneLine)}</p>`
-    + `<p>${c.phones.map((p) => `<a href="tel:${esc(p.tel)}" data-track="call" data-where="footer">${esc(p.display)}</a>`).join(' · ')}</p>`
+    + `<p>${c.phones.map((p) => `${esc(p.label)} <a href="tel:${esc(p.tel)}" data-track="call" data-where="footer">${esc(p.display)}</a>`).join(' · ')}</p>`
     + `<p><a href="mailto:${esc(c.email)}" data-track="email" data-where="footer">${esc(c.email)}</a></p>`
     + `<p>${c.social.map((s) => `<a href="${esc(s.href)}" target="_blank" rel="noopener" data-track="social" data-where="footer">${esc(s.label)}</a>`).join(' · ')}</p>`
+    + `<p class="foot-pages">${c.pages.map((pg) => `<a href="${esc(pg.href)}">${esc(pg.label)}</a>`).join(' · ')}</p>`
     + `<p>© ${esc(c.footer.year)} <span translate="no">${esc(c.name)}</span> · <a class="foot-small" href="sounds/credits.html">Sound credits</a></p>`
     + `<p class="foot-legal">${c.legal.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
 }
@@ -261,6 +281,7 @@ function setupGallery(main, c) {
   dlg.setAttribute('aria-labelledby', 'gallery-title');
   dlg.innerHTML = `
     <div class="gallery-top"><h2 id="gallery-title"></h2><p class="gallery-pos" aria-live="polite"></p>
+      <a class="btn gallery-book" href="${esc(c.booking.href)}" data-track="book" data-where="gallery">${esc(c.booking.label)}</a>
       <button type="button" class="gallery-close" aria-label="Close photos">×</button></div>
     <div class="gallery-track" tabindex="0"></div>
     <button type="button" class="gallery-nav gallery-prev" aria-label="Previous photo">‹</button>
@@ -269,6 +290,7 @@ function setupGallery(main, c) {
   const title = dlg.querySelector('h2');
   const pos = dlg.querySelector('.gallery-pos');
   const track = dlg.querySelector('.gallery-track');
+  const bookLink = dlg.querySelector('.gallery-book');
   let count = 0;
   let cur = 0; // the photo shown, or being glided to by the arrows
 
@@ -303,6 +325,8 @@ function setupGallery(main, c) {
     const r = list[Number(btn.dataset.room)];
     count = r.images.length;
     title.textContent = r.name;
+    bookLink.href = r.rate ? `${c.booking.href}?room=${encodeURIComponent(r.rate)}` : c.booking.href;
+    bookLink.textContent = r.rate ? 'Book this room' : c.booking.label;
     track.innerHTML = r.images.map((im, i) =>
       `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || '')}" width="${im.width}" height="${im.height}" decoding="async"${i ? ' loading="lazy"' : ''}></figure>`
     ).join('');

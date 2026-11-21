@@ -11,16 +11,20 @@ The site built from it is described under "Current state".
    Flavours", "By Yathvik Place"). It was listed as "multi-cuisine" until
    15 Oct 2026; the official accounts say pure veg, so the site now does too.
 2. Modern stay rooms (the accounts call them "Premium Stays")
-3. Bar (the accounts say "Lounge & Bar")
+3. **AURAM Fine Dine.** Until 21 Nov 2026 the site called this "the bar"
+   (the accounts said "Lounge & Bar"). On 21 Nov 2026 the owner asked for every
+   mention of "Bar" on the site to become "Fine Dine", and for a page for
+   AURAM Fine Dine (`/auram/`). The word "bar" must not come back on any page.
 4. Function / banquet hall
 
 Tagline on the Facebook page: "Stay. Dine. Celebrate."
 
-Room types (from the owner's Drive folder "YATHVIK PHOTOS",
-yathvikplacemarketing@gmail.com, 24 Oct 2026; one subfolder of professional
-photos per type): **Suite Room, Executive Room, Deluxe King Bed, Deluxe Three
-Bed**. Picked photos are on the site since 27 Oct 2026; the originals are in
-that folder.
+Room types (from the owner's Drive folder, now named "YATHVIK ROOM PHOTOS",
+yathvikplacemarketing@gmail.com, folder 164gS9YtJLd-T8jlgGqJSzqfvekKf9KE4; one
+subfolder per type): **Suite Room, Executive Room, Deluxe King Bed, Deluxe Three
+Bed** (24 Oct 2026), and **Executive Premium, Super Deluxe** (added 9–15 Nov
+2026: phone photos, WhatsApp JPEGs and iPhone HEICs). Six of each new type were
+picked and are on the site since 21 Nov 2026; the originals are in that folder.
 
 **Provided 5 Nov 2026, and the only source for these facts:** the owner's rate
 card image and four Word documents (Privacy Policy, Terms & Conditions,
@@ -33,17 +37,40 @@ not match the four photo folders above one to one, so the room photo cards show
 no prices. The Privacy Policy document left its Effective Date blank, so the
 page shows none.
 
+**21 Nov 2026 update list from the owner** (via Roshan): two new room
+categories, an AURAM Fine Dine page, Yashodhe and AURAM menus, new music for
+the banquet hall, online room booking with a Book Now button, numbers per
+business (below), Child Policy and Amenities as separate pages, amenities
+highlighted and on the rate card, a 360° virtual tour page, and "Bar" replaced
+by "Fine Dine" everywhere. All done on the site except what needs material not
+yet received:
+
+- **Menus** (Yashodhe and AURAM): `content.js` `menus` is empty, so `/menu/`
+  is not built and no menu buttons show. Fill it from the owner's menu, word
+  for word, and rebuild.
+- **360° tour**: `/virtual-tour/` is built and its viewer tested, but no
+  panoramas exist yet; until `content.js` `tour` has scenes it says the tour
+  is coming and shows the room photos.
+- **Online booking** is a request, not a confirmed reservation: `/book/` sends
+  the guest's request to WhatsApp +91 90086 26663 (or by email); nothing is
+  paid or stored online. **Not confirmed that 90086 26663 is on WhatsApp.**
+- **Hall music**: changed from nadaswaram/thavil to a CC0 veena recording
+  (Kiravani, L. Ramakrishnan). The owner did not name a track.
+
 Not yet provided, and so must not be invented on any page: menu or dishes,
 opening hours, number of rooms, room sizes, hall capacity, parking, photos of
-the restaurant, bar or hall, GST or licence details, and whether either phone
-number is on WhatsApp.
+the restaurant, AURAM or hall, AURAM's cuisine (pure veg or not), GST or
+licence details.
 
 ## Contact
 
 | | |
 |---|---|
-| Phone 1 | +91 63646 26664 (`tel:+916364626664`) |
-| Phone 2 | +91 90086 26663 (`tel:+919008626663`) |
+| Yathvik Place (main: rooms, hall, AURAM, booking) | +91 90086 26663 (`tel:+919008626663`) |
+| Yashodhe (the restaurant) | +91 63646 26664 (`tel:+916364626664`) |
+
+Which number belongs to which: the owner, 21 Nov 2026. Until then the
+Yashodhe number was shown first everywhere.
 | Email | info@yathvikplacemoodbidri.com (MX → Hostinger mail, checked 15 Oct 2026) |
 
 Official accounts, sent by Dhananjay Sakshathh on 9 Oct 2026 and checked live
@@ -198,7 +225,7 @@ from the logo mark, from dawn to night:
 | Arrival | Dawn | The mark as a 16 m bronze gateway; the camera passes through a gap between its pillars |
 | 01 Restaurant | Midday | Tables under a bronze pergola, beside a colonnade of smaller marks |
 | 02 Stay rooms | Dusk | A building whose windows light up one by one |
-| 03 Bar | Night | Counter, back bar and pendant lamps under a canopy |
+| 03 AURAM Fine Dine | Night | Counter, a lit display wall and pendant lamps under a canopy (no bottles since 21 Nov 2026) |
 | 04 Hall | Event night | A rotunda of eight marks, a chandelier ring and rising lights |
 | Visit | Night | Overhead view of the whole place; address, both numbers, directions, map |
 

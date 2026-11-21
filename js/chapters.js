@@ -1,7 +1,8 @@
 // Camera path and lighting mood for each scroll chapter.
 //
 // `p` is the scroll position in chapter units: 0 = arrival, 1 = restaurant,
-// 2 = stay, 3 = bar, 4 = hall, 5 = visit. Whole numbers line up with the
+// 2 = stay, 3 = fine dine (AURAM; the scene's counter is still called `bar`
+// in the code), 4 = hall, 5 = visit. Whole numbers line up with the
 // middle of each section on the page; fractional keys are waypoints between.
 // Units are metres. The path runs from the gateway (z = 0) towards -z.
 
@@ -123,6 +124,6 @@ export const MOODS = [
 export const HOTSPOTS = {
   restaurant: [1.5, 1.45, -23.5],
   stay: [12.2, 8.1, -55.5],
-  bar: [-3, 1.5, -85],
+  'fine-dine': [-3, 1.5, -85],
   hall: [0, 2.6, -131.2],
 };

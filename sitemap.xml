@@ -8,6 +8,18 @@
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/suite-03.webp</image:loc></image:image>
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/suite-04.webp</image:loc></image:image>
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/suite-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/super-deluxe-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/super-deluxe-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/super-deluxe-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/super-deluxe-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/super-deluxe-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/super-deluxe-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-premium-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-premium-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-premium-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-premium-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-premium-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-premium-06.webp</image:loc></image:image>
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-01.webp</image:loc></image:image>
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-02.webp</image:loc></image:image>
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/executive-03.webp</image:loc></image:image>
@@ -22,9 +34,13 @@
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/deluxe-three-04.webp</image:loc></image:image>
     <image:image><image:loc>https://yathvikplacemoodbidri.com/images/rooms/deluxe-three-05.webp</image:loc></image:image>
   </url>
+  <url><loc>https://yathvikplacemoodbidri.com/book/</loc></url>
+  <url><loc>https://yathvikplacemoodbidri.com/auram/</loc></url>
+  <url><loc>https://yathvikplacemoodbidri.com/virtual-tour/</loc></url>
   <url><loc>https://yathvikplacemoodbidri.com/rate-card/</loc></url>
   <url><loc>https://yathvikplacemoodbidri.com/privacy-policy/</loc></url>
   <url><loc>https://yathvikplacemoodbidri.com/terms-and-conditions/</loc></url>
   <url><loc>https://yathvikplacemoodbidri.com/cancellation-refund-policy/</loc></url>
   <url><loc>https://yathvikplacemoodbidri.com/child-policy/</loc></url>
+  <url><loc>https://yathvikplacemoodbidri.com/amenities/</loc></url>
 </urlset>

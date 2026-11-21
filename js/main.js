@@ -2,7 +2,7 @@
 // run it. The page is complete and usable before (and without) the scene.
 
 import { content } from '../content.js';
-import { renderPage } from './ui.js';
+import { renderPage, phoneOf } from './ui.js';
 import { startSound } from './sound.js';
 
 const ui = renderPage(content);
@@ -82,7 +82,7 @@ async function start3D() {
       reducedMotion,
       getProgress: ui.progress,
       // tap points reuse each chapter's own title and call button text
-      hotspots: content.chapters.map((ch, i) => ({ id: ch.id, chapter: i + 1, label: ch.title, action: ch.action, tel: content.phones[0].tel })),
+      hotspots: content.chapters.map((ch, i) => ({ id: ch.id, chapter: i + 1, label: ch.title, action: ch.action, tel: phoneOf(ch, content).tel })),
     });
     // let the opening draw of the mark finish before the scene fades up over it
     if (!reducedMotion.matches) await new Promise((r) => setTimeout(r, Math.max(0, 2500 - performance.now())));
