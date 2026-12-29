@@ -58,17 +58,15 @@ ${rows.map(([name, qty]) => `    <li><span class="amenity-name">${name}</span><s
 
 const BOOK = '<p class="page-cta"><a class="btn" href="/book/">Book Now</a> <a class="btn btn-outline" href="tel:+919008626663">Call +91 90086 26663</a></p>';
 
-// The owner's rate card (5 Nov 2026); Suite Room and Super Deluxe changed
-// 29 Dec 2026. Rates include GST & breakfast, except that a rate written
-// "+ GST" has GST extra. Also
+// The owner's rate card (29 Dec 2026). Rates include breakfast; GST is extra. Also
 // used by the booking form (/book/).
 export const RATES = [
-  { room: 'Executive Room', rate: '₹4,200/-', guests: '2' },
-  { room: 'Deluxe Room', rate: '₹5,775/-', guests: '2' },
+  { room: 'Executive Room', rate: '₹5,500 + GST', guests: '2' },
+  { room: 'Deluxe Room', rate: '₹6,700 + GST', guests: '2' },
   { room: 'Suite Room', rate: '₹10,000 + GST', guests: '2' },
-  { room: 'Executive Premium', rate: '₹4,935/-', guests: '2' },
+  { room: 'Executive Premium', rate: '₹6,100 + GST', guests: '2' },
   { room: 'Super Deluxe', rate: '₹8,000 + GST', guests: '2' },
-  { room: 'Deluxe Triple', rate: '₹6,825/-', guests: '3' },
+  { room: 'Deluxe Triple', rate: '₹7,400 + GST', guests: '3' },
 ];
 export const EXTRA = { child: '₹1,000/-', adult: '₹1,500/-' };
 
@@ -77,7 +75,7 @@ export const policies = [
     slug: 'rate-card',
     title: 'Rate Card',
     description: 'Room rates at Yathvik Place, Moodbidri: Executive, Deluxe, Suite, Executive Premium, Super Deluxe and Deluxe Triple rooms.',
-    body: `<p class="lead">All room rates below include breakfast. GST is included unless the rate says “+ GST”.</p>
+    body: `<p class="lead">All room rates below include breakfast. GST is extra.</p>
 ${table('Room rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, r.rate, r.guests]))}
 ${table('Child and adult charges', ['Guest', 'Charge'], [
   ['Child (5–11 years)', '₹1,000/-'],

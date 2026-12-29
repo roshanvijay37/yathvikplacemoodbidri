@@ -37,9 +37,12 @@ not match the four photo folders above one to one, so the room photo cards show
 no prices. The Privacy Policy document left its Effective Date blank, so the
 page shows none.
 
-**Rates changed 29 Dec 2026** (Roshan): Suite Room ₹10,000 + GST and Super
-Deluxe ₹8,000 + GST; the other four stay as on the 5 Nov card. One rate table
-only: Roshan did not want separate rates for special dates.
+**Rates changed 29 Dec 2026** (owner's new sheet via Roshan), all + GST:
+Executive 5,500, Deluxe 6,700, Suite 10,000, Executive Premium 6,100, Super
+Deluxe 8,000, Deluxe Triple 7,400 (Suite and Super Deluxe are Roshan's
+corrections to the sheet). One rate table only, no special-date rates. The
+sheet does not mention breakfast; "include breakfast" is kept from the 5 Nov
+card.
 
 **21 Nov 2026 update list from the owner** (via Roshan): two new room
 categories, an AURAM Fine Dine page, Yashodhe and AURAM menus, new music for

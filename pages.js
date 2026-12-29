@@ -46,7 +46,7 @@ const bookPage = {
       <select id="bk-room" name="room" required>
 ${RATES.map((r) => `        <option value="${esc(r.room)}" data-rate="${esc(r.rate)}" data-guests="${esc(r.guests)}">${esc(r.room)} · ${esc(r.rate)} · ${esc(r.guests)} guests</option>`).join('\n')}
       </select>
-      <p class="hint" id="bk-rate-hint">Rates include breakfast. GST is included unless the rate says “+ GST”. <a href="/rate-card/">See the rate card</a>.</p>
+      <p class="hint" id="bk-rate-hint">Rates include breakfast. GST is extra. <a href="/rate-card/">See the rate card</a>.</p>
     </div>
     <div class="field">
       <label for="bk-in">Check-in</label>
