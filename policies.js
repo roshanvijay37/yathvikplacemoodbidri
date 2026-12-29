@@ -71,7 +71,7 @@ export const RATES = [
 // The owner's rates for set dates (29 Dec 2026), GST extra. Every date is a
 // night of the stay, first and last included. The sheet gave no year (2027 is
 // meant) and does not mention breakfast, so the site does not promise it here.
-// Suite Room is 10,000, not the sheet's 8,499: corrected by the owner's side.
+// Suite Room 10,000 and Super Deluxe 8,000 are corrections to the sheet (8,499 and 7,400).
 // Outside these dates RATES applies. The booking form switches by itself.
 export const SPECIAL = {
   dates: [
@@ -85,7 +85,7 @@ export const SPECIAL = {
     'Deluxe Room': '₹6,700 + GST',
     'Suite Room': '₹10,000 + GST',
     'Executive Premium': '₹6,100 + GST',
-    'Super Deluxe': '₹7,400 + GST',
+    'Super Deluxe': '₹8,000 + GST',
     'Deluxe Triple': '₹7,400 + GST',
   },
 };

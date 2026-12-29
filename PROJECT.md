@@ -39,8 +39,8 @@ page shows none.
 
 **Special date rates** (29 Dec 2026, rate sheet via Roshan): 4–12 Jan,
 20–25 Jan, 10–15 Feb and 16 Feb – 2 Mar 2027, GST extra; `SPECIAL` in
-`policies.js`. Suite is 10,000 + GST (Roshan's correction; the sheet said
-8,499). Regular rates apply on all other dates. Assumed, not stated: the year
+`policies.js`. Suite is 10,000 and Super Deluxe 8,000 + GST (Roshan's corrections; the sheet said
+8,499 and 7,400). Regular rates apply on all other dates. Assumed, not stated: the year
 2027. Not stated: whether breakfast is included on those dates.
 
 **21 Nov 2026 update list from the owner** (via Roshan): two new room
