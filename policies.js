@@ -58,37 +58,18 @@ ${rows.map(([name, qty]) => `    <li><span class="amenity-name">${name}</span><s
 
 const BOOK = '<p class="page-cta"><a class="btn" href="/book/">Book Now</a> <a class="btn btn-outline" href="tel:+919008626663">Call +91 90086 26663</a></p>';
 
-// The owner's rate card (5 Nov 2026). Rates include GST & breakfast. Also
+// The owner's rate card (5 Nov 2026); Suite Room and Super Deluxe changed
+// 29 Dec 2026. Rates include GST & breakfast, except that a rate written
+// "+ GST" has GST extra. Also
 // used by the booking form (/book/).
 export const RATES = [
   { room: 'Executive Room', rate: '₹4,200/-', guests: '2' },
   { room: 'Deluxe Room', rate: '₹5,775/-', guests: '2' },
-  { room: 'Suite Room', rate: '₹7,770/-', guests: '2' },
+  { room: 'Suite Room', rate: '₹10,000 + GST', guests: '2' },
   { room: 'Executive Premium', rate: '₹4,935/-', guests: '2' },
-  { room: 'Super Deluxe', rate: '₹6,300/-', guests: '2' },
+  { room: 'Super Deluxe', rate: '₹8,000 + GST', guests: '2' },
   { room: 'Deluxe Triple', rate: '₹6,825/-', guests: '3' },
 ];
-// The owner's rates for set dates (29 Dec 2026), GST extra. Every date is a
-// night of the stay, first and last included. The sheet gave no year (2027 is
-// meant) and does not mention breakfast, so the site does not promise it here.
-// Suite Room 10,000 and Super Deluxe 8,000 are corrections to the sheet (8,499 and 7,400).
-// Outside these dates RATES applies. The booking form switches by itself.
-export const SPECIAL = {
-  dates: [
-    { from: '2027-01-04', to: '2027-01-12', label: '4–12 January 2027' },
-    { from: '2027-01-20', to: '2027-01-25', label: '20–25 January 2027' },
-    { from: '2027-02-10', to: '2027-02-15', label: '10–15 February 2027' },
-    { from: '2027-02-16', to: '2027-03-02', label: '16 February – 2 March 2027' },
-  ],
-  rates: {
-    'Executive Room': '₹5,500 + GST',
-    'Deluxe Room': '₹6,700 + GST',
-    'Suite Room': '₹10,000 + GST',
-    'Executive Premium': '₹6,100 + GST',
-    'Super Deluxe': '₹8,000 + GST',
-    'Deluxe Triple': '₹7,400 + GST',
-  },
-};
 export const EXTRA = { child: '₹1,000/-', adult: '₹1,500/-' };
 
 export const policies = [
@@ -96,13 +77,8 @@ export const policies = [
     slug: 'rate-card',
     title: 'Rate Card',
     description: 'Room rates at Yathvik Place, Moodbidri: Executive, Deluxe, Suite, Executive Premium, Super Deluxe and Deluxe Triple rooms.',
-    body: `<p class="lead">Regular room rates include GST &amp; breakfast. On the special dates below, different rates apply and GST is extra.</p>
-${table('Regular room rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, r.rate, r.guests]))}
-${table('Special date rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, SPECIAL.rates[r.room], r.guests]))}
-<p>These rates apply on:</p>
-<ul>
-${SPECIAL.dates.map((d) => `  <li>${d.label}</li>`).join('\n')}
-</ul>
+    body: `<p class="lead">All room rates below include breakfast. GST is included unless the rate says “+ GST”.</p>
+${table('Room rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, r.rate, r.guests]))}
 ${table('Child and adult charges', ['Guest', 'Charge'], [
   ['Child (5–11 years)', '₹1,000/-'],
   ['Adult (12 years and above)', '₹1,500/-'],
