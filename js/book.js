@@ -32,6 +32,40 @@ $('checkin').addEventListener('change', () => {
 const nights = () => Math.round((parse($('checkout').value) - parse($('checkin').value)) / 86400000);
 const num = (name) => Math.max(0, parseInt($(name).value, 10) || 0);
 
+// Some dates have their own rates (SPECIAL in policies.js). Each night of the
+// stay is checked, so the last morning does not count.
+const specialDates = JSON.parse(form.dataset.specialDates || '[]');
+const isSpecial = (night) => specialDates.some((r) => night >= r.from && night <= r.to);
+function specialNights() {
+  if (!$('checkin').value) return 0;
+  if (!$('checkout').value) return isSpecial($('checkin').value) ? 1 : 0;
+  let n = 0;
+  for (let d = $('checkin').value; d < $('checkout').value; d = addDays(d, 1)) if (isSpecial(d)) n += 1;
+  return n;
+}
+function rateText(opt) {
+  const special = specialNights();
+  if (!special) return `${opt.dataset.rate} incl. GST & breakfast`;
+  if (!$('checkout').value || special >= nights()) return `${opt.dataset.special}, special date rate`;
+  return `${opt.dataset.special} for ${special} special date night${special === 1 ? '' : 's'}; ${opt.dataset.rate} incl. GST & breakfast for the other ${nights() - special}`;
+}
+const hint = document.getElementById('bk-rate-hint');
+const regularHint = hint.textContent;
+function showRates() {
+  const special = specialNights();
+  const all = special && (!$('checkout').value || special >= nights());
+  for (const o of $('room').options) {
+    const rate = !special ? o.dataset.rate : all ? o.dataset.special : `${o.dataset.rate} / ${o.dataset.special}`;
+    o.textContent = `${o.value} · ${rate} · ${o.dataset.guests} guests`;
+  }
+  hint.textContent = !special ? regularHint
+    : all ? 'Special date rates apply to your stay. GST is extra.'
+      : `Your stay has ${special} night${special === 1 ? '' : 's'} at the special date rate (GST extra). The other nights are at the regular rate.`;
+}
+$('checkin').addEventListener('change', showRates);
+$('checkout').addEventListener('change', showRates);
+showRates();
+
 function problem() {
   if (!$('checkin').value || !$('checkout').value) return ['checkin', 'Please choose your check-in and check-out dates.'];
   if ($('checkin').value < today) return ['checkin', 'Check-in cannot be in the past.'];
@@ -50,7 +84,7 @@ function message() {
   const lines = [
     'Room booking request – Yathvik Place',
     '',
-    `Room: ${opt.value} (${opt.dataset.rate} incl. GST & breakfast, ${opt.dataset.guests} guests)`,
+    `Room: ${opt.value} (${rateText(opt)}; ${opt.dataset.guests} guests)`,
     `Rooms: ${num('rooms')}`,
     `Check-in: ${nice($('checkin').value)}`,
     `Check-out: ${nice($('checkout').value)} (${n} night${n === 1 ? '' : 's'})`,

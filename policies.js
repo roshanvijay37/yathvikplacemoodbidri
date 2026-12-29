@@ -68,6 +68,27 @@ export const RATES = [
   { room: 'Super Deluxe', rate: '₹6,300/-', guests: '2' },
   { room: 'Deluxe Triple', rate: '₹6,825/-', guests: '3' },
 ];
+// The owner's rates for set dates (29 Dec 2026), GST extra. Every date is a
+// night of the stay, first and last included. The sheet gave no year (2027 is
+// meant) and does not mention breakfast, so the site does not promise it here.
+// Suite Room is 10,000, not the sheet's 8,499: corrected by the owner's side.
+// Outside these dates RATES applies. The booking form switches by itself.
+export const SPECIAL = {
+  dates: [
+    { from: '2027-01-04', to: '2027-01-12', label: '4–12 January 2027' },
+    { from: '2027-01-20', to: '2027-01-25', label: '20–25 January 2027' },
+    { from: '2027-02-10', to: '2027-02-15', label: '10–15 February 2027' },
+    { from: '2027-02-16', to: '2027-03-02', label: '16 February – 2 March 2027' },
+  ],
+  rates: {
+    'Executive Room': '₹5,500 + GST',
+    'Deluxe Room': '₹6,700 + GST',
+    'Suite Room': '₹10,000 + GST',
+    'Executive Premium': '₹6,100 + GST',
+    'Super Deluxe': '₹7,400 + GST',
+    'Deluxe Triple': '₹7,400 + GST',
+  },
+};
 export const EXTRA = { child: '₹1,000/-', adult: '₹1,500/-' };
 
 export const policies = [
@@ -75,8 +96,13 @@ export const policies = [
     slug: 'rate-card',
     title: 'Rate Card',
     description: 'Room rates at Yathvik Place, Moodbidri: Executive, Deluxe, Suite, Executive Premium, Super Deluxe and Deluxe Triple rooms.',
-    body: `<p class="lead">All room rates below include GST &amp; breakfast.</p>
-${table('Room rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, r.rate, r.guests]))}
+    body: `<p class="lead">Regular room rates include GST &amp; breakfast. On the special dates below, different rates apply and GST is extra.</p>
+${table('Regular room rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, r.rate, r.guests]))}
+${table('Special date rates', ['Room category', 'Discounted rate', 'Guests'], RATES.map((r) => [r.room, SPECIAL.rates[r.room], r.guests]))}
+<p>These rates apply on:</p>
+<ul>
+${SPECIAL.dates.map((d) => `  <li>${d.label}</li>`).join('\n')}
+</ul>
 ${table('Child and adult charges', ['Guest', 'Charge'], [
   ['Child (5–11 years)', '₹1,000/-'],
   ['Adult (12 years and above)', '₹1,500/-'],

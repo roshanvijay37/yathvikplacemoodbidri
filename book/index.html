@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a Room | Yathvik Place</title>
-<meta name="description" content="Book a room at Yathvik Place, Moodbidri: choose your room and dates and send the request on WhatsApp or by email. Rates include GST &amp; breakfast.">
+<meta name="description" content="Book a room at Yathvik Place, Moodbidri: choose your room and dates and send the request on WhatsApp or by email.">
 <link rel="canonical" href="https://yathvikplacemoodbidri.com/book/">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -17,20 +17,20 @@
   <h1>Book a Room</h1>
 <p class="lead">Choose your room and dates, and send us the request. We will confirm availability and your booking by phone or WhatsApp. Nothing is paid online.</p>
 
-<form class="book-form" id="book-form" novalidate data-whatsapp="919008626663" data-email="info@yathvikplacemoodbidri.com">
+<form class="book-form" id="book-form" novalidate data-whatsapp="919008626663" data-email="info@yathvikplacemoodbidri.com" data-special-dates="[{&quot;from&quot;:&quot;2027-01-04&quot;,&quot;to&quot;:&quot;2027-01-12&quot;,&quot;label&quot;:&quot;4–12 January 2027&quot;},{&quot;from&quot;:&quot;2027-01-20&quot;,&quot;to&quot;:&quot;2027-01-25&quot;,&quot;label&quot;:&quot;20–25 January 2027&quot;},{&quot;from&quot;:&quot;2027-02-10&quot;,&quot;to&quot;:&quot;2027-02-15&quot;,&quot;label&quot;:&quot;10–15 February 2027&quot;},{&quot;from&quot;:&quot;2027-02-16&quot;,&quot;to&quot;:&quot;2027-03-02&quot;,&quot;label&quot;:&quot;16 February – 2 March 2027&quot;}]">
   <fieldset>
     <legend>Your stay</legend>
     <div class="field field--wide">
       <label for="bk-room">Room</label>
       <select id="bk-room" name="room" required>
-        <option value="Executive Room" data-rate="₹4,200/-" data-guests="2">Executive Room · ₹4,200/- · 2 guests</option>
-        <option value="Deluxe Room" data-rate="₹5,775/-" data-guests="2">Deluxe Room · ₹5,775/- · 2 guests</option>
-        <option value="Suite Room" data-rate="₹7,770/-" data-guests="2">Suite Room · ₹7,770/- · 2 guests</option>
-        <option value="Executive Premium" data-rate="₹4,935/-" data-guests="2">Executive Premium · ₹4,935/- · 2 guests</option>
-        <option value="Super Deluxe" data-rate="₹6,300/-" data-guests="2">Super Deluxe · ₹6,300/- · 2 guests</option>
-        <option value="Deluxe Triple" data-rate="₹6,825/-" data-guests="3">Deluxe Triple · ₹6,825/- · 3 guests</option>
+        <option value="Executive Room" data-rate="₹4,200/-" data-special="₹5,500 + GST" data-guests="2">Executive Room · ₹4,200/- · 2 guests</option>
+        <option value="Deluxe Room" data-rate="₹5,775/-" data-special="₹6,700 + GST" data-guests="2">Deluxe Room · ₹5,775/- · 2 guests</option>
+        <option value="Suite Room" data-rate="₹7,770/-" data-special="₹10,000 + GST" data-guests="2">Suite Room · ₹7,770/- · 2 guests</option>
+        <option value="Executive Premium" data-rate="₹4,935/-" data-special="₹6,100 + GST" data-guests="2">Executive Premium · ₹4,935/- · 2 guests</option>
+        <option value="Super Deluxe" data-rate="₹6,300/-" data-special="₹7,400 + GST" data-guests="2">Super Deluxe · ₹6,300/- · 2 guests</option>
+        <option value="Deluxe Triple" data-rate="₹6,825/-" data-special="₹7,400 + GST" data-guests="3">Deluxe Triple · ₹6,825/- · 3 guests</option>
       </select>
-      <p class="hint" id="bk-rate-hint">Rates include GST &amp; breakfast. <a href="/rate-card/">See the rate card</a>.</p>
+      <p class="hint"><span id="bk-rate-hint" aria-live="polite">Regular rates include GST &amp; breakfast. Special rates apply on some dates.</span> <a href="/rate-card/">See the rate card</a>.</p>
     </div>
     <div class="field">
       <label for="bk-in">Check-in</label>

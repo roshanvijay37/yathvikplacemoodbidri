@@ -4,7 +4,7 @@
 // from content.js and policies.js; nothing here may add new ones.
 
 import { content as c } from './content.js';
-import { RATES, EXTRA } from './policies.js';
+import { RATES, EXTRA, SPECIAL } from './policies.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const main = c.phones[0];
@@ -33,20 +33,20 @@ const today = 'data-min-today'; // the script sets min dates in the visitor's ow
 const bookPage = {
   slug: 'book',
   title: 'Book a Room',
-  description: `Book a room at ${c.name}, Moodbidri: choose your room and dates and send the request on WhatsApp or by email. Rates include GST & breakfast.`,
+  description: `Book a room at ${c.name}, Moodbidri: choose your room and dates and send the request on WhatsApp or by email.`,
   wide: true,
   scripts: ['/js/book.js'],
   body: `<p class="lead">Choose your room and dates, and send us the request. We will confirm availability and your booking by phone or WhatsApp. Nothing is paid online.</p>
 
-<form class="book-form" id="book-form" novalidate data-whatsapp="${esc(c.booking.whatsapp)}" data-email="${esc(c.email)}">
+<form class="book-form" id="book-form" novalidate data-whatsapp="${esc(c.booking.whatsapp)}" data-email="${esc(c.email)}" data-special-dates="${esc(JSON.stringify(SPECIAL.dates))}">
   <fieldset>
     <legend>Your stay</legend>
     <div class="field field--wide">
       <label for="bk-room">Room</label>
       <select id="bk-room" name="room" required>
-${RATES.map((r) => `        <option value="${esc(r.room)}" data-rate="${esc(r.rate)}" data-guests="${esc(r.guests)}">${esc(r.room)} · ${esc(r.rate)} · ${esc(r.guests)} guests</option>`).join('\n')}
+${RATES.map((r) => `        <option value="${esc(r.room)}" data-rate="${esc(r.rate)}" data-special="${esc(SPECIAL.rates[r.room])}" data-guests="${esc(r.guests)}">${esc(r.room)} · ${esc(r.rate)} · ${esc(r.guests)} guests</option>`).join('\n')}
       </select>
-      <p class="hint" id="bk-rate-hint">Rates include GST &amp; breakfast. <a href="/rate-card/">See the rate card</a>.</p>
+      <p class="hint"><span id="bk-rate-hint" aria-live="polite">Regular rates include GST &amp; breakfast. Special rates apply on some dates.</span> <a href="/rate-card/">See the rate card</a>.</p>
     </div>
     <div class="field">
       <label for="bk-in">Check-in</label>
